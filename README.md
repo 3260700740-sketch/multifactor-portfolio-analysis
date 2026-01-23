@@ -1,137 +1,71 @@
-# Multi-Factor Portfolio Construction and Analysis
+# multi-factor-portfolio-practice
+
+A practice-oriented exercise implementing and inspecting basic components of a factor-based portfolio analysis workflow.
+
+---
 
 ## Overview
 
-This project develops a reproducible and interpretable framework for factor-based equity portfolio analysis.  
-Rather than focusing on return prediction or trading optimization, the goal is to examine how factor signals,
-portfolio weighting schemes, performance evaluation, attribution analysis, and risk constraints interact
-within a coherent analytical pipeline.
+This repository contains a practice-oriented implementation of a simple factor-based portfolio analysis pipeline.  
+The goal of the project is not to develop or validate an investable strategy, but to gain hands-on understanding of how factor signals, portfolio weighting rules, performance metrics, attribution analysis, and basic constraints interact in a controlled analytical setting.
 
-The project emphasizes:
-- Clear separation between factor construction, portfolio construction, and evaluation
-- Explicit data tables and interpretable rules
-- Awareness of methodological and feasibility boundaries
-
-All results are generated through transparent calculations rather than black-box optimization.
+The emphasis is on correctness, interpretability, and modular structure rather than optimization or predictive performance.
 
 ---
 
-## Methodology Overview
+## End-to-End Workflow and Observations
 
-The project follows a structured workflow:
+This project walks through a complete factor-based portfolio analysis workflow, from signal construction to portfolio evaluation and interpretation.
 
-1. Construct factor signals from asset price data
-2. Map factor signals to portfolio weights
-3. Evaluate portfolio-level risk and return
-4. Attribute portfolio returns to individual assets
-5. Introduce and analyze industry concentration constraints
+First, a simple cross-sectional momentum factor is constructed using vectorized operations. The factor maps a price matrix to a single-period signal and serves as a standardized input for subsequent portfolio construction.
 
-Each step is implemented as an independent, reusable module and validated through reproducible experiments.
+Next, factor signals are translated into portfolio weights using two basic schemes: equal weighting and market-cap weighting. This step illustrates how different weighting rules map identical signals into different portfolio compositions.
 
----
+Portfolio performance metrics—including annualized return, volatility, Sharpe ratio, and maximum drawdown—are then computed on toy return data. The purpose of this step is to verify the correctness and internal consistency of the performance evaluation pipeline rather than to assess real-world profitability.
 
-## Step 1: Factor Construction
+To improve interpretability, portfolio returns are decomposed into asset-level contributions. This attribution analysis highlights that asset contribution shares can differ substantially from portfolio weights, even when underlying asset returns are identical.
 
-A vectorized momentum factor is implemented to generate cross-sectional signals from price data.
-The factor function accepts a price matrix (time × assets) and returns a single-period cross-sectional
-factor vector.
+Finally, a simple industry concentration constraint is introduced at the portfolio construction stage. In a highly simplified asset universe with limited industry diversity, the constraint is shown to be infeasible, causing portfolio weights to collapse into a degenerate industry-balanced solution. This outcome illustrates an important practical consideration: structural constraints must be evaluated for feasibility, not only for implementation correctness.
 
-Key characteristics:
-- Fully vectorized implementation (no explicit loops)
-- Clean interface (DataFrame → Series)
-- Verified through minimal reproducible tests
-
-This step establishes a standardized signal input for portfolio construction.
-
----
-
-## Step 2: Portfolio Construction
-
-Based on factor signals and asset universes, two portfolio weighting schemes are implemented:
-
-- Equal-weighted portfolio
-- Value-weighted portfolio (based on market capitalization)
-
-This step completes the mapping from factor signals to portfolio weights and establishes
-a consistent portfolio construction layer.
-
----
-
-## Step 3: Portfolio Performance Evaluation
-
-Portfolio-level performance is evaluated using standard risk-adjusted metrics:
-
-- Annualized return
-- Annualized volatility
-- Sharpe ratio
-- Maximum drawdown
-
-The evaluation is performed on toy return data to validate the correctness and consistency
-of the performance calculation pipeline.
-
-Results are summarized in structured data tables to enable direct comparison across
-different portfolio configurations.
-
----
-
-## Step 4: Asset-Level Return Attribution
-
-To explain portfolio behavior ex post, an asset-level arithmetic return attribution
-analysis is conducted.
-
-Portfolio returns are decomposed into contributions from individual assets, allowing
-for comparison of how different weighting schemes affect the sources of portfolio returns.
-
-Key observations include:
-- Asset return contributions may differ significantly from portfolio weight proportions
-- Weighting schemes alter contribution shares even under identical asset returns
-
-This step adds interpretability to portfolio-level performance results.
-
----
-
-## Step 5: Industry Concentration Constraints
-
-An industry concentration constraint (GICS-style) is introduced at the portfolio construction level,
-with a maximum industry weight set to 10%.
-
-In a simplified asset universe containing only two industries, the constraint is shown
-to be mathematically infeasible, causing portfolio weights to collapse into passive
-industry-level equalization.
-
-This result highlights an important feasibility condition:
-> Effective industry concentration constraints require sufficient industry diversification.
-
-The analysis demonstrates not only how to implement such constraints, but also how to
-diagnose and interpret their limitations.
-
----
-
-## Key Takeaways
-
-- A complete factor-based portfolio analysis pipeline can be constructed in a modular and interpretable way
-- Portfolio behavior depends jointly on factor signals, weighting schemes, and structural constraints
-- Attribution analysis is essential for understanding portfolio return sources
-- Risk constraints must be evaluated for feasibility, not only for implementation correctness
+Taken together, the results demonstrate how factor signals, weighting schemes, attribution logic, and constraints jointly shape portfolio behavior within a controlled analytical setting.
 
 ---
 
 ## Scope and Limitations
 
-This project focuses on analytical structure and interpretability rather than strategy optimization.
-It does not attempt to:
-- Validate factor profitability in real markets
-- Perform backtesting with transaction costs or rebalancing
-- Optimize portfolios under multiple competing objectives
+- The analysis is illustrative and based on toy data and small asset universes.
+- No transaction costs, rebalancing over time, or realistic backtesting assumptions are considered.
+- No claims are made regarding factor profitability, persistence, or real-world applicability.
 
-These limitations are intentional and help keep the analysis focused and transparent.
+These limitations are intentional and help keep the focus on analytical structure and interpretability.
 
 ---
 
 ## Repository Structure
 
-- `src/factors.py` – factor construction (momentum)
-- `src/portfolio.py` – portfolio weighting logic
-- `src/performance.py` – portfolio performance metrics
-- `src/test_*.py` – reproducible experiments and validation scripts
-- `data/processed/` – generated performance and attribution tables
+- `src/factors.py`  
+  Implements a simple cross-sectional momentum factor using vectorized operations.
+
+- `src/portfolio.py`  
+  Contains portfolio weighting logic, including equal-weighted and market-cap-weighted constructions.
+
+- `src/performance.py`  
+  Implements portfolio-level performance metrics such as annualized return, volatility, Sharpe ratio, and maximum drawdown.
+
+- `src/attribution.py`  
+  Performs asset-level arithmetic return attribution to decompose portfolio returns into individual contributions.
+
+- `src/constraints.py`  
+  Illustrates the implementation and feasibility of a basic industry concentration constraint.
+
+- `src/test_*.py`  
+  Small reproducible scripts used to validate each analytical component.
+
+- `data/processed/`  
+  Generated tables used in the analysis.
+
+---
+
+## Notes
+
+This project is intended as a learning exercise focused on understanding the mechanics and limitations of basic factor-based portfolio analysis components, rather than as a research or trading study.
